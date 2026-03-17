@@ -1,0 +1,47 @@
+# render.yaml — Render.com deployment configuration
+# Place this file in the ROOT of your repository
+
+services:
+  # ── Backend API (Node.js) ──────────────────────────────────
+  - type: web
+    name: billmaster-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 5000
+      - key: JWT_SECRET
+        generateValue: true          # Render auto-generates a secure value
+      - key: ALLOWED_ORIGINS
+        sync: false                  # Set manually in Render dashboard
+      # Database — fill after creating Aiven MySQL
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASS
+        sync: false
+      - key: DB_NAME
+        value: billmaster
+      # Email
+      - key: SMTP_HOST
+        value: smtp.gmail.com
+      - key: SMTP_PORT
+        value: 587
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      # WhatsApp
+      - key: WHATSAPP_TOKEN
+        sync: false
+      - key: WHATSAPP_PHONE_ID
+        sync: false
+    healthCheckPath: /health
+    autoDeploy: true

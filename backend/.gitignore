@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.env
+*.log
+storage/invoices/*.pdf
+storage/reports/*.xlsx
+.DS_Store
